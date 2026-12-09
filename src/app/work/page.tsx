@@ -35,8 +35,8 @@ export default function WorkPage() {
                                 {project.image ? (
                                     <img
                                         src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                                        alt={project.imageAlt ?? project.title}
+                                        className={`w-full h-full object-cover ${project.imagePosition ?? "object-top"} transition-transform duration-500 group-hover:scale-105`}
                                     />
                                 ) : (
                                     <div className="flex items-center justify-center h-full">
@@ -63,11 +63,20 @@ export default function WorkPage() {
                                             {project.title}
                                         </h3>
                                     </div>
-                                    {project.link && (
+                                    {project.caseStudy ? (
+                                        <Link
+                                            href={project.caseStudy}
+                                            aria-label={`Read the ${project.title} case study`}
+                                            className="p-2 bg-secondary rounded-full text-primary hover:bg-primary hover:text-white transition-colors"
+                                        >
+                                            <ArrowUpRight size={20} />
+                                        </Link>
+                                    ) : project.link && (
                                         <a
                                             href={project.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
+                                            aria-label={`Visit the ${project.title} site (opens in a new tab)`}
                                             className="p-2 bg-secondary rounded-full text-primary hover:bg-primary hover:text-white transition-colors"
                                         >
                                             <ArrowUpRight size={20} />
@@ -75,7 +84,7 @@ export default function WorkPage() {
                                     )}
                                 </div>
 
-                                <p className="text-muted-foreground mb-6 line-clamp-3">
+                                <p className={`text-muted-foreground mb-6 ${project.caseStudy ? "" : "line-clamp-3"}`}>
                                     {project.description}
                                 </p>
 
@@ -90,8 +99,17 @@ export default function WorkPage() {
                                             </span>
                                         ))}
                                     </div>
+                                    {project.caseStudy && (
+                                        <Link
+                                            href={project.caseStudy}
+                                            className="inline-flex items-center gap-1 mb-4 text-sm font-semibold text-secondary hover:text-primary transition-colors"
+                                        >
+                                            Read the case study
+                                            <ArrowUpRight size={16} />
+                                        </Link>
+                                    )}
                                     {project.stats && (
-                                        <div className="flex gap-4 pt-4 border-t border-border/50">
+                                        <div className="flex flex-wrap gap-x-4 gap-y-2 pt-4 border-t border-border/50">
                                             {project.stats.map((stat, i) => (
                                                 <span key={i} className="text-xs font-bold text-primary uppercase tracking-wide">
                                                     {stat}

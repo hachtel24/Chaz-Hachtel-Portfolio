@@ -24,6 +24,20 @@ export const projects = [
         status: "Pending"
     },
     {
+        title: "Pancake Haus Ferry Poster Tee",
+        type: "Case Study",
+        category: "Creative Direction & Merchandise",
+        description: "I turned a familiar Edmonds ferry scene into a graphic tee for my family's diner and planned how to present it beside a simpler shirt. The first small run nearly sold through.",
+        tech: ["Creative Direction", "Pricing", "Merchandising"],
+        caseStudy: "/work/pancake-haus-ferry-tee",
+        image: "/pancake_haus_ferry_tee_back.jpg",
+        imageAlt: "Back of the Pancake Haus Ferry Poster Tee: a blue poster-style print of a ferry, a gull, and mountains with the line “It's a Pancake Haus kind of morning!”",
+        imagePosition: "object-[center_40%]",
+        stats: ["$35 vs. $25 Tee", "Nearly Sold Through"],
+        featured: false,
+        status: "Ongoing"
+    },
+    {
         title: "Pho Than Brothers",
         type: "Speculative Redesign",
         category: "Full Website & Branding",
